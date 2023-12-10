@@ -1,6 +1,7 @@
 # Logs
 logs
 *.log
+**/*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
@@ -106,7 +107,14 @@ dist
 .tern-port
 
 # Stores VSCode versions used for testing VSCode extensions
+.idea
+.vscode
 .vscode-test
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.local
 
 # yarn v2
 .yarn/cache
@@ -114,3 +122,6 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+package-lock.json
+yarn.lock
