@@ -10,8 +10,53 @@ flex-elementplus-ui是Ruoyi-Flex的原来前端UI部分flex-ui ，采用Vue3、E
 ## 2、后端项目
 Ruoyi-Flex实行前后端分离仓库，本项目是前端部分，java后端项目是Ruoyi-Flex，后端项目地址: [Ruoyi-Flex](https://gitee.com/dataprince/ruoyi-flex)
 
+## 3、内置功能
 
-## 3、安装教程
+1.  用户管理：用户是系统操作者，该功能主要完成系统用户配置。
+2.  部门管理：配置系统组织机构（公司、部门、小组），树结构展现支持数据权限。
+3.  岗位管理：配置系统用户所属担任职务。
+4.  菜单管理：配置系统菜单，操作权限，按钮权限标识等。
+5.  角色管理：角色菜单权限分配、设置角色按机构进行数据范围权限划分。
+6.  字典管理：对系统中经常使用的一些较为固定的数据进行维护。
+7.  参数管理：对系统动态配置常用参数。
+8.  通知公告：系统通知公告信息发布维护。
+9.  操作日志：系统正常操作日志记录和查询；系统异常信息日志记录和查询。
+10. 登录日志：系统登录日志记录查询包含登录异常。
+11. 文件管理：引入云存储服务，将文件存储到MinIO、七牛、阿里、腾讯等OSS服务器上，支持上传、下载。
+12. 在线用户：当前系统中活跃用户状态监控。
+13. 调度中心：集成PowerJob全新一代分布式任务调度与计算框架。
+14. 代码生成：前后端代码的生成（java、html、vue、js），支持单表、树表、主子表，减少70%以上的开发工作量。
+15. 系统接口：集成springdoc，根据文档注释自动生成相关的api接口文档。
+16. 监控中心：集成Spring Boot Admin，监视集群系统CPU、内存、磁盘、堆栈、在线日志、Spring相关配置等。
+17. 缓存监控：对系统的缓存信息查询，命令统计等。
+18. 演示模块：mybatis、mybatis-flex两种格式代码的单表、树表、主子表三种类型的演示程序。
+
+## 4、演示图
+
+<table>
+    <tr>
+        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/main.JPG"/></td>
+        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/manul.JPG"/></td>
+    </tr>
+    <tr>
+        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/user.JPG"/></td>
+        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/role.JPG"/></td>
+    </tr>
+    <tr>
+        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/powerjob.JPG"/></td>
+        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/springbootadmin.JPG"/></td>
+    </tr>
+	<tr>
+        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/oss.JPG"/></td>
+        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/gen.JPG"/></td>
+    </tr>	 
+    <tr>
+        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/master.JPG"/></td>
+        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/preview.JPG"/></td>
+    </tr>	
+</table>
+
+## 5、安装教程
 
 ### 开发
 
@@ -38,13 +83,13 @@ npm run build:stage
 #### 构建生产环境
 npm run build:prod
 
-## 4、Ruoyi-Flex交流群
+## 6、Ruoyi-Flex交流群
 
 本软件完全开源，作者很忙，如果您在使用过程中遇到问题，请付点小费（扫码支付199元）后申请加入QQ群或者微信群寻求帮助：
 <table>
     <tr>
-        <td>1、QQ交流群： 100956531</td>
-        <td>[Ruoyi-Flex交流一群]</td>
+        <td>1、QQ交流群：</td>
+        <td>762217712[交流1群]</td>
     </tr>
     <tr>
         <td>2、微信交流群：</td>
@@ -52,7 +97,7 @@ npm run build:prod
     </tr>	
 </table>
 
-## 5、开源协议
+## 7、开源协议
 
 **为什么推荐使用本项目？**
 
@@ -62,32 +107,8 @@ npm run build:prod
 
 如果这个项目让您有所收获，记得 Star 关注哦，这对我是非常不错的鼓励与支持。
 
-## 6、演示图
 
-<table>
-    <tr>
-        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/login.JPG"/></td>
-        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/manul.JPG"/></td>
-    </tr>
-    <tr>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-8074972883b5ba0622e13246738ebba237a.png"/></td>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-9f88719cdfca9af2e58b352a20e23d43b12.png"/></td>
-    </tr>
-    <tr>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-39bf2584ec3a529b0d5a3b70d15c9b37646.png"/></td>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-936ec82d1f4872e1bc980927654b6007307.png"/></td>
-    </tr>
-	<tr>
-        <td><img src="https://oscimg.oschina.net/oscnet/up-b2d62ceb95d2dd9b3fbe157bb70d26001e9.png"/></td>
-        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/springdoc.jpg"/></td>
-    </tr>	 
-    <tr>
-        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/powerjob.JPG"/></td>
-        <td><img src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/springbootadmin.JPG"/></td>
-    </tr>	
-</table>
-
-## 7、参与贡献
+## 8、参与贡献
 
 1.  Fork 本仓库
 2.  新建 Feat_xxx 分支
