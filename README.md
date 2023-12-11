@@ -4,14 +4,14 @@
 <h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">Ruoyi-Flex V4.1.8</h1>
 <h4 align="center">Ruoyi-Flex是基于JDK21、Spring Boot V3.2.X+平台 前后端分离的Java快速开发框架</h4>
 
-## 项目介绍
+## 1、项目介绍
 flex-elementplus-ui是Ruoyi-Flex的原来前端UI部分flex-ui ，采用Vue3、Element-Plus、vite、Pinia等技术构建。
 
-## 后端项目
+## 2、后端项目
 Ruoyi-Flex实行前后端分离仓库，本项目是前端部分，java后端项目是Ruoyi-Flex，后端项目地址: [Ruoyi-Flex](https://gitee.com/dataprince/ruoyi-flex)
 
 
-## 安装教程
+## 3、安装教程
 
 ### 开发
 
@@ -38,7 +38,7 @@ npm run build:stage
 #### 构建生产环境
 npm run build:prod
 
-## Ruoyi-Flex交流群
+## 4、Ruoyi-Flex交流群
 
 本软件完全开源，作者很忙，如果您在使用过程中遇到问题，请付点小费（扫码支付199元）后申请加入QQ群或者微信群寻求帮助：
 <table>
@@ -52,7 +52,7 @@ npm run build:prod
     </tr>	
 </table>
 
-## 开源协议
+## 5、开源协议
 
 **为什么推荐使用本项目？**
 
@@ -62,7 +62,7 @@ npm run build:prod
 
 如果这个项目让您有所收获，记得 Star 关注哦，这对我是非常不错的鼓励与支持。
 
-## 演示图
+## 6、演示图
 
 <table>
     <tr>
@@ -87,7 +87,7 @@ npm run build:prod
     </tr>	
 </table>
 
-## 参与贡献
+## 7、参与贡献
 
 1.  Fork 本仓库
 2.  新建 Feat_xxx 分支

@@ -189,7 +189,7 @@ const { queryParams, form, rules } = toRefs(data);
 const getList = async () => {
   loading.value = true;
   const res = await getConfigKey("sys.oss.previewListResource");
-  previewListResource.value = res?.data === undefined ? true : res.data === 'true';
+  previewListResource.value = res?.data === undefined ? true : res.data === "true";
   const response = await listOss(proxy?.addDateRange(queryParams.value, dateRangeCreateTime.value, "CreateTime"));
   ossList.value = response.rows;
   total.value = response.total;
