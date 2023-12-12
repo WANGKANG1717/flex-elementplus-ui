@@ -7,10 +7,31 @@
 ## 1、项目介绍
 flex-elementplus-ui是Ruoyi-Flex的原来前端UI部分flex-ui ，采用Vue3、Element-Plus、vite、Pinia等技术构建。
 
-## 2、后端项目
+## 2、系统特色
+Ruoyi-Flex秉承“写的更少、性能更好、出错更低、交流通畅、快速入门” 的理念，为您带来全方位的赋能与提升：
+
+### （1）写的更少
+借助MyBatis-Flex，Ruoyi-Flex显著降低了代码输入工作量，最高降低了25.85%，参考“演示模块”中的同一功能演示程序源码对比分析（排除相同代码量的控制器、前端代码）：
+<p align="center">
+	<img alt="工作量" src="https://gitee.com/dataprince/ruoyi-flex/raw/master/image/workload.JPG">
+</p>
+
+### （2）性能更好
+除了集成的JDK21、SpringBootV3.2、MyBatis-Flex的性能提升，系统“代码生成”模块生成的代码，凡是涉及到后台数据库的多表查询，没有采用数据库的LeftJoin、InnerJoin等SQL方式，而是使用WithRelation编程装配来取代数据库LeftJoin SQL关联查询，数据库不用维护表间外键关系，将多表关联SQL语句拆分为对各个单表的主键查询，关联无 SQL，性能提高10倍。
+
+### （3）出错更低
+原来用mybatis开发需要手写SQL语句，开发后期需要增加字段，修改xml文件是一种灾难，一不留神就犯错了；而Ruoyi-Flex借助MyBatis-Flex则很好地规避了此问题，如果字段输入错误，开发环境IDEA就会自动标红报警，避免犯错。
+
+### （4）交流通畅
+“非我族类，其心必异”。Ruoyi-Flex集成了一大波国产开源软件：MyBatis-Flex、Sa-Token、Hutool、PowerJob、Element-Plus等，同根同源，交流自然顺畅，开发中遇到问题可联系作者快速得到解决。例如，同一个领域的安全框架，一个中国人只需半天就可学会Sa-Token干活，如果是学Spring Security的话，七天也不一定能学会。
+
+### （5）快速入门
+Ruoyi-Flex已集成各种开源开发框架，扫平了技术障碍，可直接上手干活。使用者只需要设计好数据库表结构，系统能可视化生成前后端本地代码，单表、树表、主子表任你选，10分钟就能开发一个模块，快速入门，开发高效。
+
+## 3、后端项目
 Ruoyi-Flex实行前后端分离仓库，本项目是前端部分，java后端项目是Ruoyi-Flex，后端项目地址: [Ruoyi-Flex](https://gitee.com/dataprince/ruoyi-flex)
 
-## 3、内置功能
+## 4、内置功能
 
 1.  用户管理：用户是系统操作者，该功能主要完成系统用户配置。
 2.  部门管理：配置系统组织机构（公司、部门、小组），树结构展现支持数据权限。
@@ -31,7 +52,7 @@ Ruoyi-Flex实行前后端分离仓库，本项目是前端部分，java后端项
 17. 缓存监控：对系统的缓存信息查询，命令统计等。
 18. 演示模块：mybatis、mybatis-flex两种格式代码的单表、树表、主子表三种类型的演示程序。
 
-## 4、演示图
+## 5、演示图
 
 <table>
     <tr>
@@ -56,7 +77,7 @@ Ruoyi-Flex实行前后端分离仓库，本项目是前端部分，java后端项
     </tr>	
 </table>
 
-## 5、安装教程
+## 6、安装教程
 
 ### 开发
 
@@ -83,7 +104,7 @@ npm run build:stage
 #### 构建生产环境
 npm run build:prod
 
-## 6、Ruoyi-Flex交流群
+## 7、Ruoyi-Flex交流群
 
 本软件完全开源，作者很忙，如果您在使用过程中遇到问题，请付点小费（扫码支付199元）后申请加入QQ群或者微信群寻求帮助：
 <table>
@@ -97,7 +118,7 @@ npm run build:prod
     </tr>	
 </table>
 
-## 7、开源协议
+## 8、开源协议
 
 **为什么推荐使用本项目？**
 
@@ -108,7 +129,7 @@ npm run build:prod
 如果这个项目让您有所收获，记得 Star 关注哦，这对我是非常不错的鼓励与支持。
 
 
-## 8、参与贡献
+## 9、参与贡献
 
 1.  Fork 本仓库
 2.  新建 Feat_xxx 分支
