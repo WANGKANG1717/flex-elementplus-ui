@@ -5,7 +5,7 @@
         <p align="center">
           <img alt="logo" src="@/assets/images/ruoyi-flex-logo.png">
         </p>
-        <h1 align="center">Ruoyi-Flex V4.2.0-SNAPSHOT</h1>
+        <h1 align="center">Ruoyi-Flex V4.2.0</h1>
         <h2 align="center">Ruoyi-Flex是基于JDK21、Spring Boot V3.2.X+平台 前后端分离的Java快速开发框架</h2>
       </el-col>
     </el-row>
@@ -110,7 +110,26 @@
             </div>
           </template>
           <el-collapse accordion>
-
+            <el-collapse-item title="V4.2.0 -- 2023-12-21">
+              <ol>
+                <li>更新jdk到21</li>
+                <li>升级springboot到V3.2.0</li>
+                <li>前后端仓库分离</li>
+                <li>修正文件管理两个bug：不显示“上传人”的问题、图片无法预览问题</li>
+                <li>修改数据库名称：由ry-vue修改为ruoyi-flex</li>
+                <li>sys_menu菜单表结构修改、去掉主键自增 </li>
+                <li>重构menu菜单模块，去掉xml中的sql语句</li>
+                <li>代码生成更新：生成的sql文件去掉主键自增</li>
+                <li>代码生成模块数据库表去掉主键自增</li>
+                <li>代码生成模块重构</li>
+                <li>升级依赖Redisson到V3.25.1，改进 JDK21 虚拟线程兼容性</li>
+                <li>修改mysql数据库表的del_flag字段为smallint类型</li>
+                <li>修改delFlag属性为Integer类型</li>
+                <li>为方便入门，数据库登录用户、密码不再加密！</li>
+                <li>增加多数据源演示（学生信息表的服务selectPage方法），默认关闭</li>
+                <li>支持PostgreSQL数据库</li>
+              </ol>
+            </el-collapse-item>
             <el-collapse-item title="V4.1.8 -- 2023-12-07">
               <ol>
                 <li>注册全局数据填充监听器</li>
@@ -245,7 +264,7 @@
 </template>
 
 <script setup>
-const version = ref('4.2.0-SNAPSHOT')
+const version = ref('4.2.0')
 
 function goTarget(url) {
   window.open(url, '__blank')
