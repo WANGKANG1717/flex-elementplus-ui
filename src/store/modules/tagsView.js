@@ -1,4 +1,5 @@
 import { defineStore } from 'pinia';
+import { TagView, RouteRecordNormalized } from 'vue-router';
 const useTagsViewStore = defineStore(
   'tags-view',
   {
@@ -37,7 +38,9 @@ const useTagsViewStore = defineStore(
       delView(view) {
         return new Promise(resolve => {
           this.delVisitedView(view)
-          this.delCachedView(view)
+          if (!isDynamicRoute(view)) {
+            this.delCachedView(view)
+          }
           resolve({
             visitedViews: [...this.visitedViews],
             cachedViews: [...this.cachedViews]
@@ -178,6 +181,10 @@ const useTagsViewStore = defineStore(
         })
       }
     }
-  })
+  });
 
+const isDynamicRoute = (view) => {
+  // 检查匹配的路由记录中是否有动态段
+  return view.matched.some((m) => m.path.includes(':'));
+};
 export default useTagsViewStore
