@@ -51,7 +51,7 @@ Ruoyi-Flex实行前后端分离仓库，本项目是前端部分，java后端项
 15. 系统接口：集成springdoc，根据文档注释自动生成相关的api接口文档。
 16. 监控中心：集成Spring Boot Admin，监视集群系统CPU、内存、磁盘、堆栈、在线日志、Spring相关配置等。
 17. 缓存监控：对系统的缓存信息查询，命令统计等。
-18. 后台数据库支持：MySQL、PostgreSQL数据库。
+18. 后台数据库：支持PostgreSQL、MySQL开源数据库及其衍生分布式数据库。
 18. 演示模块：mybatis、mybatis-flex两种格式代码的单表、树表、主子表三种类型的演示程序。
 
 ## 5、演示图
