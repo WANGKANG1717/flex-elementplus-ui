@@ -1,5 +1,4 @@
 import { defineStore } from 'pinia';
-import { TagView, RouteRecordNormalized } from 'vue-router';
 const useTagsViewStore = defineStore(
   'tags-view',
   {
