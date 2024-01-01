@@ -19,6 +19,8 @@
             :expand-on-click-node="false"
             :filter-node-method="filterNode"
             ref="deptTreeRef"
+            node-key="id"
+            highlight-current
             default-expand-all
             @node-click="handleNodeClick"
           />
@@ -149,7 +151,7 @@
               <el-tooltip content="修改" placement="top">
                 <el-button
                   v-if="scope.row.userId !== 1"
-                  type="text"
+                  type="primary" link
                   icon="Edit"
                   @click="handleUpdate(scope.row)"
                   v-hasPermi="['system:user:edit']"
@@ -158,7 +160,7 @@
               <el-tooltip content="删除" placement="top">
                 <el-button
                   v-if="scope.row.userId !== 1"
-                  type="text"
+                  type="danger" link
                   icon="Delete"
                   @click="handleDelete(scope.row)"
                   v-hasPermi="['system:user:remove']"
@@ -167,7 +169,7 @@
               <el-tooltip content="重置密码" placement="top">
                 <el-button
                   v-if="scope.row.userId !== 1"
-                  type="text"
+                  type="warning" link
                   icon="Key"
                   @click="handleResetPwd(scope.row)"
                   v-hasPermi="['system:user:resetPwd']"
@@ -176,7 +178,7 @@
               <el-tooltip content="分配角色" placement="top">
                 <el-button
                   v-if="scope.row.userId !== 1"
-                  type="text"
+                  type="success" link
                   icon="CircleCheck"
                   @click="handleAuthRole(scope.row)"
                   v-hasPermi="['system:user:edit']"

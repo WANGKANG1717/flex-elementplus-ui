@@ -130,7 +130,7 @@
   </div>
 </template>
 
-<script setup name="Oss">
+<script setup>
 import { listOss, delOss } from "@/api/system/oss";
 import ImagePreview from "@/components/ImagePreview/index.vue";
 import { getConfigKey,updateConfigByKey } from "@/api/system/config";
