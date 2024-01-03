@@ -36,8 +36,10 @@
   },
   "dependencies": {
     "@element-plus/icons-vue": "2.1.0",
+    "@vueup/vue-quill": "1.2.0",
     "@vueuse/core": "9.5.0",
     "animate.css": "4.1.1",
+    "await-to-js": "^3.0.0",
     "@zeronejs/utils": "^1.4.0",
     "axios": "^1.6.2",
     "echarts": "5.4.0",
