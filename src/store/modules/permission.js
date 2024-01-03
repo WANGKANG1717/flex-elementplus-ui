@@ -1,10 +1,10 @@
 import { defineStore } from 'pinia';
-import auth from '@/plugins/auth'
 import router, { constantRoutes, dynamicRoutes } from '@/router'
 import { getRouters } from '@/api/menu'
 import Layout from '@/layout/index.vue'
 import ParentView from '@/components/ParentView/index.vue'
 import InnerLink from '@/layout/components/InnerLink/index.vue'
+import auth from '@/plugins/auth';
 
 // 匹配views里面所有的.vue文件
 const modules = import.meta.glob('./../../views/**/*.vue')
@@ -41,7 +41,7 @@ const usePermissionStore = defineStore(
             const rdata = JSON.parse(JSON.stringify(res.data))
             const defaultData = JSON.parse(JSON.stringify(res.data))
             const sidebarRoutes = filterAsyncRouter(sdata)
-            const rewriteRoutes = filterAsyncRouter(rdata, false, true)
+            const rewriteRoutes = filterAsyncRouter(rdata, undefined, true)
             const defaultRoutes = filterAsyncRouter(defaultData)
             const asyncRoutes = filterDynamicRoutes(dynamicRoutes)
             asyncRoutes.forEach(route => { router.addRoute(route) })
@@ -60,7 +60,7 @@ const usePermissionStore = defineStore(
 function filterAsyncRouter(asyncRouterMap, lastRouter = false, type = false) {
   return asyncRouterMap.filter(route => {
     if (type && route.children) {
-      route.children = filterChildren(route.children)
+      route.children = filterChildren(route.children, undefined)
     }
     if (route.component) {
       // Layout ParentView 组件特殊处理
@@ -97,7 +97,7 @@ function filterChildren(childrenMap, lastRouter = false) {
           }
           children.push(c)
         })
-        return
+        return;
       }
     }
     if (lastRouter) {

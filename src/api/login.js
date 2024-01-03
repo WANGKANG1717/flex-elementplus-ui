@@ -1,7 +1,7 @@
 import request from '@/utils/request'
 
 // pc端固定客户端授权id
-const clientId = 'e5cd7e4891bf95d1d19206ce24a7b32e';
+const clientId = import.meta.env.VITE_APP_CLIENT_ID;
 
 // 登录方法
 export function login(tenantId,username, password, code, uuid) {
@@ -15,9 +15,10 @@ export function login(tenantId,username, password, code, uuid) {
     grantType: 'password'
   }
   return request({
-    url: '/login',
+    url: '/auth/login',
     headers: {
       isToken: false,
+      isEncrypt: true,
       repeatSubmit: false
     },
     method: 'post',
@@ -27,20 +28,26 @@ export function login(tenantId,username, password, code, uuid) {
 
 // 注册方法
 export function register(data) {
+  const params = {
+    ...data,
+    clientId: clientId,
+    grantType: 'password'
+  };
   return request({
-    url: '/register',
+    url: '/auth/register',
     headers: {
-      isToken: false
+      isToken: false,
+      isEncrypt: true
     },
     method: 'post',
-    data: data
+    data: params
   })
 }
 
 // 获取用户详细信息
 export function getInfo() {
   return request({
-    url: '/getInfo',
+    url: '/system/user/getInfo',
     method: 'get'
   })
 }
@@ -48,7 +55,7 @@ export function getInfo() {
 // 退出方法
 export function logout() {
   return request({
-    url: '/logout',
+    url: '/auth/logout',
     method: 'post'
   })
 }
@@ -56,11 +63,22 @@ export function logout() {
 // 获取验证码
 export function getCodeImg() {
   return request({
-    url: '/captchaImage',
+    url: '/auth/code',
     headers: {
       isToken: false
     },
     method: 'get',
     timeout: 20000
   })
+}
+
+// 获取租户列表
+export function getTenantList() {
+  return request({
+    url: '/auth/tenant/list',
+    headers: {
+      isToken: false
+    },
+    method: 'get'
+  });
 }

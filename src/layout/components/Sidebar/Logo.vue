@@ -22,6 +22,8 @@ import variables from '@/assets/styles/variables.module.scss'
 import logo from '@/assets/logo/logo.png'
 import useSettingsStore from '@/store/modules/settings'
 
+const { proxy } = getCurrentInstance();
+
 defineProps({
   collapse: {
     type: Boolean,

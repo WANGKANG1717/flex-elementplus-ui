@@ -1,6 +1,6 @@
-import { defineStore } from 'pinia';
-import { login, logout, getInfo } from '@/api/login'
-import { getToken, setToken, removeToken } from '@/utils/auth'
+import {defineStore} from 'pinia';
+import {login, logout, getInfo} from '@/api/login'
+import {getToken, setToken, removeToken} from '@/utils/auth'
 import defAva from '@/assets/images/profile.jpg'
 
 const useUserStore = defineStore(
@@ -9,6 +9,8 @@ const useUserStore = defineStore(
     state: () => ({
       token: getToken(),
       name: '',
+      nickname:'',
+      userId:'',
       avatar: '',
       roles: [],
       permissions: []
@@ -35,18 +37,19 @@ const useUserStore = defineStore(
       getInfo() {
         return new Promise((resolve, reject) => {
           getInfo().then(res => {
-            const user = res.user
-            const avatar = (user.url == "" || user.url == null) ? defAva :  user.url;
-
-            if (res.roles && res.roles.length > 0) { // 验证返回的roles是否是一个非空数组
-              this.roles = res.roles
-              this.permissions = res.permissions
+            const data = res.data;
+            const user = data.user
+            const profile = (user.url == null || user.url == "") ? defAva :  user.url;
+            if (data.roles && data.roles.length > 0) { // 验证返回的roles是否是一个非空数组
+              this.roles = data.roles
+              this.permissions = data.permissions
             } else {
               this.roles = ['ROLE_DEFAULT']
             }
-            this.id = user.userId
+            this.userId = user.userId
             this.name = user.userName
-            this.avatar = avatar;
+            this.nickname = user.nickName;
+            this.avatar = profile;
             resolve(res)
           }).catch(error => {
             reject(error)

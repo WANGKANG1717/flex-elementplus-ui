@@ -4,7 +4,7 @@
     <sidebar v-if="!sidebar.hide" class="sidebar-container" />
     <div :class="{ hasTagsView: needTagsView, sidebarHide: sidebar.hide }" class="main-container">
       <div :class="{ 'fixed-header': fixedHeader }">
-        <navbar @setLayout="setLayout" />
+        <navbar ref="navbarRef" @setLayout="setLayout" />
         <tags-view v-if="needTagsView" />
       </div>
       <app-main />
@@ -56,10 +56,17 @@ function handleClickOutside() {
   useAppStore().closeSideBar({ withoutAnimation: false })
 }
 
-const settingRef = ref(null);
+const navbarRef = ref(Navbar);
+const settingRef = ref(Settings);
 function setLayout() {
   settingRef.value.openSetting();
 }
+
+onMounted(() => {
+  nextTick(() => {
+    navbarRef.value.initTenantList();
+  })
+})
 </script>
 
 <style lang="scss" scoped>
