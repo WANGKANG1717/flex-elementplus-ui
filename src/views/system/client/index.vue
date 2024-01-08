@@ -238,7 +238,7 @@ async function getList() {
 }
 
 /** 取消按钮 */
-function cancel(){
+function cancel() {
   reset();
   dialog.visible = false;
 }
@@ -250,7 +250,7 @@ function reset() {
 }
 
 /** 搜索按钮操作 */
-function handleQuery()  {
+function handleQuery() {
   queryParams.value.pageNum = 1;
   getList();
 }
@@ -262,7 +262,7 @@ function resetQuery() {
 }
 
 /** 多选框选中数据 */
-function handleSelectionChange(selection){
+function handleSelectionChange(selection) {
   ids.value = selection.map(item => item.id);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
@@ -276,7 +276,7 @@ function handleAdd() {
 }
 
 /** 修改按钮操作 */
-async function handleUpdate(row){
+async function handleUpdate(row) {
   reset();
   const _id = row?.id || ids.value[0]
   const res = await getClient(_id);
@@ -303,7 +303,7 @@ function submitForm() {
 }
 
 /** 删除按钮操作 */
-async function handleDelete(row){
+async function handleDelete(row) {
   const _ids = row?.id || ids.value;
   await proxy?.$modal.confirm('是否确认删除客户端管理编号为"' + _ids + '"的数据项？').finally(() => loading.value = false);
   await delClient(_ids);
@@ -323,7 +323,7 @@ async function handleStatusChange(row) {
   let text = row.status === "0" ? "启用" : "停用"
   try {
     await proxy?.$modal.confirm('确认要"' + text + '"吗?');
-    await changeStatus(row.id, row.status);
+    await changeStatus(row.id, row.version, row.status);
     proxy?.$modal.msgSuccess(text + "成功");
   } catch (err) {
     row.status = row.status === "0" ? "1" : "0";

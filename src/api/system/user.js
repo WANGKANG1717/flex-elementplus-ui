@@ -45,9 +45,10 @@ export function delUser(userId) {
 }
 
 // 用户密码重置
-export function resetUserPwd(userId, password) {
+export function resetUserPwd(userId, version, password) {
   const data = {
     userId,
+    version,
     password
   }
   return request({
@@ -58,9 +59,10 @@ export function resetUserPwd(userId, password) {
 }
 
 // 用户状态修改
-export function changeUserStatus(userId, status) {
+export function changeUserStatus(userId, version, status) {
   const data = {
     userId,
+    version,
     status
   }
   return request({

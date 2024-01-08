@@ -251,7 +251,10 @@ function reset() {
     createBy: null,
     createTime: null,
     updateBy: null,
-    updateTime: null
+    updateTime: null,
+    tenantId: null,
+    version: null,
+    delFlag: null
   };
   proxy.resetForm("studentRef");
 }

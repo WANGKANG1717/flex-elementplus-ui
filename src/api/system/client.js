@@ -6,7 +6,7 @@ import request from '@/utils/request';
  * @returns {*}
  */
 
-export function listClient(query){
+export function listClient(query) {
   return request({
     url: '/system/client/list',
     method: 'get',
@@ -41,7 +41,7 @@ export function addClient(data) {
  * 修改客户端管理
  * @param data
  */
-export function updateClient(data){
+export function updateClient(data) {
   return request({
     url: '/system/client',
     method: 'put',
@@ -53,7 +53,7 @@ export function updateClient(data){
  * 删除客户端管理
  * @param id
  */
-export function delClient (id) {
+export function delClient(id) {
   return request({
     url: '/system/client/' + id,
     method: 'delete'
@@ -63,12 +63,12 @@ export function delClient (id) {
 /**
  * 状态修改
  * @param id ID
+ * @param version 乐观锁
  * @param status 状态
  */
-export function changeStatus(id, status) {
+export function changeStatus(id, version, status) {
   const data = {
-    id,
-    status
+    id, version, status
   };
   return request({
     url: '/system/client/changeStatus',

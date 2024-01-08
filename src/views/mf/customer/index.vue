@@ -90,6 +90,7 @@
           <span>{{ parseTime(scope.row.birthday, '{y}-{m}-{d}') }}</span>
         </template>
       </el-table-column>
+      <el-table-column label="客户描述" align="center" prop="remark" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)" v-hasPermi="['mf:customer:edit']">修改</el-button>
@@ -134,9 +135,9 @@
           </el-date-picker>
         </el-form-item>
         <el-form-item label="客户描述" prop="remark">
-          <el-input v-model="form.remark" type="textarea" placeholder="请输入内容" />
+          <el-input v-model="form.remark" placeholder="请输入客户描述" />
         </el-form-item>
-        <el-divider content-position="center">商品子表信息</el-divider>
+        <el-divider content-position="center">商品子信息</el-divider>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
             <el-button type="primary" icon="Plus" @click="handleAddGoods">添加</el-button>
@@ -197,7 +198,7 @@
   </div>
 </template>
 
-<script setup name="Customer">
+<script setup>
 import { listCustomer, getCustomer, delCustomer, addCustomer, updateCustomer } from "@/api/mf/customer";
 
 const { proxy } = getCurrentInstance();
@@ -236,6 +237,21 @@ const data = reactive({
     gender: null,
   },
   rules: {
+    customerName: [
+      { required: true, message: "客户姓名不能为空", trigger: "blur" }
+    ],
+    phonenumber: [
+      { required: true, message: "手机号码不能为空", trigger: "blur" }
+    ],
+    gender: [
+      { required: true, message: "客户性别不能为空", trigger: "change" }
+    ],
+    birthday: [
+      { required: true, message: "客户生日不能为空", trigger: "blur" }
+    ],
+    remark: [
+      { required: true, message: "客户描述不能为空", trigger: "blur" }
+    ],
   }
 });
 
@@ -269,7 +285,10 @@ function reset() {
     createBy: null,
     createTime: null,
     updateBy: null,
-    updateTime: null
+    updateTime: null,
+    tenantId: null,
+    version: null,
+    delFlag: null
   };
   goodsList.value = [];
   proxy.resetForm("customerRef");
@@ -346,12 +365,12 @@ function handleDelete(row) {
   }).catch(() => {});
 }
 
-/** 商品子表序号 */
+/** 商品子序号 */
 function rowGoodsIndex({ row, rowIndex }) {
   row.index = rowIndex + 1;
 }
 
-/** 商品子表添加按钮操作 */
+/** 商品子添加按钮操作 */
 function handleAddGoods() {
   let obj = {};
   obj.name = "";
@@ -362,10 +381,10 @@ function handleAddGoods() {
   goodsList.value.push(obj);
 }
 
-/** 商品子表删除按钮操作 */
+/** 商品子删除按钮操作 */
 function handleDeleteGoods() {
   if (checkedGoods.value.length == 0) {
-    proxy.$modal.msgError("请先选择要删除的商品子表数据");
+    proxy.$modal.msgError("请先选择要删除的商品子数据");
   } else {
     const goodss = goodsList.value;
     const checkedGoodss = checkedGoods.value;

@@ -45,11 +45,11 @@
       </el-col>
       <el-col :span="1.5">
         <el-button
-          type="warning"
-          plain
-          icon="Download"
-          @click="handleExport"
-          v-hasPermi="['mf:product:export']"
+            type="warning"
+            plain
+            icon="Download"
+            @click="handleExport"
+            v-hasPermi="['mf:product:export']"
         >导出</el-button>
       </el-col>
       <right-toolbar v-model:showSearch="showSearch" @queryTable="getList"></right-toolbar>
@@ -191,7 +191,10 @@ function reset() {
     createBy: null,
     createTime: null,
     updateBy: null,
-    updateTime: null
+    updateTime: null,
+    tenantId: null,
+    version: null,
+    delFlag: null
   };
   proxy.resetForm("productRef");
 }
@@ -211,7 +214,7 @@ function resetQuery() {
 async function handleAdd(row) {
   reset();
   await listProduct().then(response => {
-    productOptions.value = proxy.handleTree(response.data, "productId");
+      productOptions.value = proxy.handleTree(response.data, "productId");
   });
   if (row != null && row.productId) {
     form.value.parentId = row.productId;
@@ -235,7 +238,7 @@ function toggleExpandAll() {
 async function handleUpdate(row) {
   reset();
   await listProduct().then(response => {
-    productOptions.value = proxy.handleTree(response.data, "productId");
+      productOptions.value = proxy.handleTree(response.data, "productId");
   });
   if (row != null) {
     form.value.parentId = row.productId;
@@ -280,9 +283,9 @@ function handleDelete(row) {
 
 /** 导出按钮操作 */
 function handleExport() {
-  proxy.download('mf/product/export', {
-    ...queryParams.value
-  }, `product_${new Date().getTime()}.xlsx`)
+    proxy.download('mf/product/export', {
+        ...queryParams.value
+    }, `product_${new Date().getTime()}.xlsx`)
 }
 
 getList();
