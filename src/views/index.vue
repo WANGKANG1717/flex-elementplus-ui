@@ -5,7 +5,7 @@
         <p align="center">
           <img alt="logo" src="@/assets/images/ruoyi-flex-logo.png">
         </p>
-        <h1 align="center">Ruoyi-Flex V4.2.0</h1>
+        <h1 align="center">Ruoyi-Flex V5.0.0</h1>
         <h2 align="center">Ruoyi-Flex是基于JDK21、Spring Boot V3.2.X+平台 前后端分离的Java快速开发框架</h2>
       </el-col>
     </el-row>
@@ -110,6 +110,28 @@
             </div>
           </template>
           <el-collapse accordion>
+            <el-collapse-item title="V5.0.0 -- 2024-01-10">
+              <ol>
+                <li>增加“租户套餐管理”、“租户管理”模块</li>
+                <li>实现多租户功能</li>
+                <li>实现乐观锁功能</li>
+                <li>实现逻辑删除功能</li>
+                <li>启用JAVA21虚拟线程功能</li>
+                <li>启用JAVA21分代ZGC功能</li>
+                <li>Ruoyi-FlexV5的PosgtgreSQL、MySQL数据库完整脚本</li>
+                <li>修正部门排序字段错误</li>
+                <li>升级spring-boot依赖到V3.2.1</li>
+                <li>升级mybatis-flex依赖到1.7.7，去掉mybatis-spring依赖</li>
+                <li>代码生成模块支持多租户、乐观锁、逻辑删除</li>
+                <li>增加"客户端管理"模块</li>
+                <li>完善“ruoyi-common-tenant“模块</li>
+                <li>增加“ruoyi-common-encrypt”加密模块</li>
+                <li>postgresql创建与mysql等效的的find_in_set函数</li>
+                <li>同步ruoyi-vue-plus的2023-11-17至2023-12-23的更新</li>
+                <li>简化代码，对于QueryWrapper的操作，不再重复判断条件</li>
+                <li>修改yml文件，大部分配置代码放到参数文件中</li>
+              </ol>
+            </el-collapse-item>
             <el-collapse-item title="V4.2.0 -- 2023-12-21">
               <ol>
                 <li>更新jdk到21</li>
@@ -264,7 +286,7 @@
 </template>
 
 <script setup>
-const version = ref('4.2.0')
+const version = ref('5.0.0')
 
 function goTarget(url) {
   window.open(url, '__blank')
