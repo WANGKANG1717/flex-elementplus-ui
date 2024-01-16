@@ -104,7 +104,7 @@ export function updateUserPwd(oldPassword, newPassword) {
     headers: {
       isEncrypt: true
     },
-    params: data
+    data: data
   })
 }
 
