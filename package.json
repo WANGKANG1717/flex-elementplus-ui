@@ -46,8 +46,8 @@
     "element-plus": "2.2.27",
     "file-saver": "2.0.5",
     "fuse.js": "6.6.2",
-    "js-cookie": "3.0.1",
     "jsencrypt": "3.3.1",
+    "crypto-js": "^4.1.1",
     "nprogress": "0.2.0",
     "pinia": "^2.1.7",
     "vue": "^3.3.8",
@@ -58,6 +58,7 @@
   "devDependencies": {
     "@types/file-saver": "^2.0.5",
     "@types/js-cookie": "^3.0.3",
+    "@types/crypto-js": "^4.1.1",
     "@types/node": "^18.14.6",
     "@types/nprogress": "^0.2.0",
     "@typescript-eslint/eslint-plugin": "^5.56.0",

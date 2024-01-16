@@ -1,15 +1,11 @@
-import Cookies from 'js-cookie'
+import {useStorage} from "@vueuse/core";
 
-const TokenKey = 'Admin-Token'
+const TokenKey = 'Admin-Token';
 
-export function getToken() {
-  return Cookies.get(TokenKey)
-}
+const tokenStorage = useStorage(TokenKey, null);
 
-export function setToken(token) {
-  return Cookies.set(TokenKey, token)
-}
+export const getToken = () => tokenStorage.value;
 
-export function removeToken() {
-  return Cookies.remove(TokenKey)
-}
+export const setToken = (access_token) => (tokenStorage.value = access_token);
+
+export const removeToken = () => (tokenStorage.value = null);
