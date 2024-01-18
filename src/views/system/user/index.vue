@@ -541,6 +541,19 @@ function handleSelectionChange(selection) {
   ids.value = selection.map(item => item.userId);
   single.value = selection.length != 1;
   multiple.value = !selection.length;
+
+  var superAdminCheched = false;
+  for (let id of ids.value) {
+    if (id === 1) {
+      superAdminCheched = true;
+    }
+  }
+
+  if (superAdminCheched) {
+    //包含超级管理员，禁用修改、删除按钮
+    single.value = true;
+    multiple.value = true;
+  }
 };
 /** 导入按钮操作 */
 function handleImport() {
