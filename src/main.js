@@ -47,6 +47,9 @@ import TreeSelect from '@/components/TreeSelect'
 import DictTag from '@/components/DictTag'
 import {useStorage} from "@vueuse/core";
 
+// 国际化
+import i18n from '@/lang/index';
+
 const app = createApp(App)
 
 // 全局方法挂载
@@ -70,6 +73,7 @@ app.component('RightToolbar', RightToolbar)
 
 app.use(router)
 app.use(store)
+app.use(i18n)
 app.use(plugins)
 app.use(elementIcons)
 app.component('svg-icon', SvgIcon)
