@@ -286,7 +286,13 @@
 </template>
 
 <script setup>
+import { initWebSocket } from '@/utils/websocket';
 const version = ref('5.0.0')
+
+onMounted(() => {
+  let protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
+  initWebSocket(protocol + window.location.host + import.meta.env.VITE_APP_BASE_API + "/resource/websocket");
+});
 
 function goTarget(url) {
   window.open(url, '__blank')
