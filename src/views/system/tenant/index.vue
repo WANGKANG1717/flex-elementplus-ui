@@ -248,8 +248,13 @@ async function handleStatusChange(row){
   let text = row.status === "0" ? "启用" : "停用";
   try {
     await proxy?.$modal.confirm('确认要"' + text + '""' + row.companyName + '"租户吗？');
-    await changeTenantStatus(row.tenantId, row.status);
-    proxy?.$modal.msgSuccess(text + "成功");
+    const res = await changeTenantStatus(row.tenantId, row.version, row.status);
+	if (res.code == 200) {
+      proxy?.$modal.msgSuccess(text + '成功');
+      await getList();
+    } else {
+      proxy?.$modal.msgSuccess(text + '失败');
+    } 
   } catch {
     row.status = row.status === "0" ? "1" : "0";
   }

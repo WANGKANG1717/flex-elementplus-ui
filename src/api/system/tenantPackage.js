@@ -44,9 +44,10 @@ export function updateTenantPackage(data) {
 }
 
 // 租户套餐状态修改
-export function changePackageStatus(packageId, status) {
+export function changePackageStatus(packageId, version, status) {
   const data = {
     packageId,
+	  version,
     status
   };
   return request({

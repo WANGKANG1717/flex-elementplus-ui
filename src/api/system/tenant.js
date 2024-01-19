@@ -39,9 +39,10 @@ export function updateTenant(data) {
 }
 
 // 租户状态修改
-export function changeTenantStatus(tenantId, status) {
+export function changeTenantStatus(tenantId, version, status) {
   const data = {
     tenantId,
+	  version,
     status
   };
   return request({

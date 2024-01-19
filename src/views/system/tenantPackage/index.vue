@@ -209,8 +209,13 @@ async function handleStatusChange(row) {
   if (err) {
     row.status = row.status === "0" ? "1" : "0";
   } else {
-    await changePackageStatus(row.packageId, row.status);
-    proxy?.$modal.msgSuccess(text + "成功");
+	const res = await changePackageStatus(row.packageId, row.version, row.status);
+    if (res.code == 200) {
+      proxy?.$modal.msgSuccess(text + '成功');
+      await getList();
+    } else {
+      proxy?.$modal.msgSuccess(text + '失败');
+    }    
   }
 };
 
