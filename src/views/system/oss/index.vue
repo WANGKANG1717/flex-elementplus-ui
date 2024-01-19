@@ -189,7 +189,7 @@ const { queryParams, form, rules } = toRefs(data);
 const getList = async () => {
   loading.value = true;
   const res = await getConfigKey("sys.oss.previewListResource");
-  previewListResource.value = res?.data === undefined ? true : res.data === "true";
+  previewListResource.value = res?.data === undefined ? true : res.data.configValue === "true";
   const response = await listOss(proxy?.addDateRange(queryParams.value, dateRangeCreateTime.value, "CreateTime"));
   ossList.value = response.rows;
   total.value = response.total;
@@ -304,12 +304,13 @@ const submitForm = () => {
 const handleDownload = (row) => {
   proxy?.$download.oss(row.ossId)
 }
-/** 用户状态修改  */
+/** 预览开关  */
 const handlePreviewListResource = async (preview) => {
   let text = preview ? "启用" : "停用";
   try {
     await proxy?.$modal.confirm('确认要"' + text + '""预览列表图片"配置吗?');
-    await updateConfigByKey("sys.oss.previewListResource", preview);
+    const res = await getConfigKey('sys.oss.previewListResource');
+    await updateConfigByKey("sys.oss.previewListResource", preview, res.data.version);
     await getList()
     proxy?.$modal.msgSuccess(text + "成功");
   } catch { return }

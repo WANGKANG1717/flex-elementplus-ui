@@ -441,7 +441,7 @@ watch(deptName, val => {
 /** 从参数设置模块获取账号初始密码 */
 function getInitPassword() {
   getConfigKey("sys.user.initPassword").then(response => {
-    initPassword.value = response.data;
+    initPassword.value = response.data.configValue;
   });
 }
 /** 查询部门下拉树结构 */

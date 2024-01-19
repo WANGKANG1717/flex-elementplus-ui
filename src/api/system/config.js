@@ -44,13 +44,14 @@ export function updateConfig(data) {
 }
 
 // 修改参数配置
-export function updateConfigByKey(key, value) {
+export function updateConfigByKey(key, value, version) {
   return request({
     url: '/system/config/updateByKey',
     method: 'put',
     data: {
       configKey: key,
-      configValue: value
+      configValue: value,
+      version: version
     }
   });
 }
