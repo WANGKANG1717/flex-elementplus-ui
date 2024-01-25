@@ -107,6 +107,9 @@
             >{{dict.label}}</el-radio>
           </el-radio-group>
         </el-form-item>
+        <el-form-item label="乐观锁" prop="version" v-show="false">
+          <el-input v-model="form.version" placeholder="请输入乐观锁" />
+        </el-form-item>
       </el-form>
       <template #footer>
         <div class="dialog-footer">
@@ -193,7 +196,7 @@ function reset() {
     updateBy: null,
     updateTime: null,
     tenantId: null,
-    version: null,
+    version: 0,
     delFlag: null
   };
   proxy.resetForm("productRef");

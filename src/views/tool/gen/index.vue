@@ -235,28 +235,25 @@ function handleQuery() {
   getList();
 }
 /** 生成代码操作 */
-function handleGenTable(row) {
-  const tbNames = row.tableName || tableNames.value;
-  if (tbNames == "") {
-    proxy.$modal.msgError("请选择要生成的数据");
+async function handleGenTable(row) {
+  const tbIds = row?.tableId || ids.value;
+  if (tbIds === '') {
+    proxy?.$modal.msgError('请选择要生成的数据');
     return;
   }
-  if (row.genType === "1") {
-    genCode(row.tableName).then(response => {
-      proxy.$modal.msgSuccess("成功生成到自定义路径：" + row.genPath);
-    });
+  if (row?.genType === '1') {
+    await genCode(row.tableId, 0); //frontType取值：0是element-js、1是element-ts、2是antdesign-ts
+    proxy?.$modal.msgSuccess('成功生成到自定义路径：' + row.genPath);
   } else {
-    proxy.$download.zip("/tool/gen/batchGenCode?tables=" + tbNames, "ruoyi-flex.zip");
+    proxy?.$download.zip('/tool/gen/batchGenCode?tableIdStr=' + tbIds + '&frontType=0', 'ruoyi-flex.zip');
   }
 }
 /** 同步数据库操作 */
-function handleSynchDb(row) {
-  const tableName = row.tableName;
-  proxy.$modal.confirm('确认要强制同步"' + tableName + '"表结构吗？').then(function () {
-    return synchDb(tableName);
-  }).then(() => {
-    proxy.$modal.msgSuccess("同步成功");
-  }).catch(() => {});
+async function handleSynchDb(row) {
+  const tableId = row.tableId;
+  await proxy?.$modal.confirm('确认要强制同步"' + row.tableName + '"表结构吗？');
+  await synchDb(tableId);
+  proxy?.$modal.msgSuccess('同步成功');
 }
 /** 打开导入表弹窗 */
 function openImportTable() {
@@ -270,7 +267,7 @@ function resetQuery() {
 }
 /** 预览按钮 */
 function handlePreview(row) {
-  previewTable(row.tableId).then(response => {
+  previewTable(row.tableId, 0).then(response => {
     preview.value.data = response.data;
     preview.value.open = true;
     preview.value.activeName = "domain.java";

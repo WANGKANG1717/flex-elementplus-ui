@@ -137,6 +137,9 @@
         <el-form-item label="客户描述" prop="remark">
           <el-input v-model="form.remark" placeholder="请输入客户描述" />
         </el-form-item>
+        <el-form-item label="乐观锁" prop="version" v-show="false">
+          <el-input v-model="form.version" placeholder="请输入乐观锁" />
+        </el-form-item>
         <el-divider content-position="center">商品子信息</el-divider>
         <el-row :gutter="10" class="mb8">
           <el-col :span="1.5">
@@ -287,7 +290,7 @@ function reset() {
     updateBy: null,
     updateTime: null,
     tenantId: null,
-    version: null,
+    version: 0,
     delFlag: null
   };
   goodsList.value = [];

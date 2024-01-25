@@ -44,10 +44,15 @@ export function importTable(data) {
 }
 
 // 预览生成代码
-export function previewTable(tableId) {
+export function previewTable(tableId, frontType) {
+  const data = {
+    tableId,
+    frontType
+  };
   return request({
-    url: '/tool/gen/preview/' + tableId,
-    method: 'get'
+    url: '/tool/gen/preview',
+    method: 'get',
+    params: data
   })
 }
 
@@ -60,17 +65,22 @@ export function delTable(tableId) {
 }
 
 // 生成代码（自定义路径）
-export function genCode(tableName) {
+export function genCode(tableId, frontType) {
+  const data = {
+    tableId,
+    frontType
+  };
   return request({
-    url: '/tool/gen/genCode/' + tableName,
-    method: 'get'
+    url: '/tool/gen/genCode',
+    method: 'get',
+    params: data
   })
 }
 
 // 同步数据库
-export function synchDb(tableName) {
+export function synchDb(tableId) {
   return request({
-    url: '/tool/gen/synchDb/' + tableName,
+    url: '/tool/gen/synchDb/' + tableId,
     method: 'get'
   })
 }
