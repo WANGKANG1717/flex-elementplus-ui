@@ -215,7 +215,7 @@ async function handleStatusChange(row) {
       await getList();
     } else {
       proxy?.$modal.msgSuccess(text + '失败');
-    }    
+    }
   }
 };
 
@@ -335,7 +335,7 @@ async function handleDelete(row) {
 
 /** 导出按钮操作 */
 function handleExport() {
-  proxy?.download("system/tenantPackage/export", {
+  proxy?.download("system/tenant/package/export", {
     ...queryParams.value
   }, `tenantPackage_${new Date().getTime()}.xlsx`);
 };
