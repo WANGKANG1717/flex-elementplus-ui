@@ -56,6 +56,23 @@
         </div>
       </el-form-item>
       <el-checkbox v-model="loginForm.rememberMe" style="margin:0px 0px 25px 0px;">记住密码</el-checkbox>
+      <el-form-item style="float: right">
+        <el-button circle title="微信登录" @click="doSocialLogin('wechat')">
+          <svg-icon icon-class="wechat" />
+        </el-button>
+        <el-button circle title="MaxKey登录" @click="doSocialLogin('maxkey')">
+          <svg-icon icon-class="maxkey" />
+        </el-button>
+        <el-button circle title="TopIam登录" @click="doSocialLogin('topiam')">
+          <svg-icon icon-class="topiam" />
+        </el-button>
+        <el-button circle title="Gitee登录" @click="doSocialLogin('gitee')">
+          <svg-icon icon-class="gitee" />
+        </el-button>
+        <el-button circle title="Github登录" @click="doSocialLogin('github')">
+          <svg-icon icon-class="github" />
+        </el-button>
+      </el-form-item>
       <el-form-item style="width:100%;">
         <el-button
           :loading="loading"
@@ -81,9 +98,10 @@
 
 <script setup>
 import {getCodeImg, getTenantList} from "@/api/login";
+import { authBinding } from '@/api/system/social/auth';
 import useUserStore from '@/store/modules/user'
 
-const userStore = useUserStore()
+const userStore = useUserStore();
 const router = useRouter();
 const {proxy} = getCurrentInstance();
 
@@ -188,8 +206,23 @@ async function initTenantList() {
 
 //检测租户选择框的变化
 watch(() => loginForm.value.tenantId, () => {
-  localStorage.setItem("tenantId", loginForm.value.tenantId)
+  localStorage.setItem("tenantId", loginForm.value.tenantId + '')
 });
+
+/**
+ * 第三方登录
+ * @param type
+ */
+const doSocialLogin = (type) => {
+  authBinding(type).then((res) => {
+    if (res.code === HttpStatus.SUCCESS) {
+      // 获取授权地址跳转
+      window.location.href = res.data;
+    } else {
+      ElMessage.error(res.msg);
+    }
+  });
+};
 
 onMounted(() => {
   getCode();
@@ -199,13 +232,13 @@ onMounted(() => {
 
 </script>
 
-<style lang='scss' scoped>
+<style lang="scss" scoped>
 .login {
   display: flex;
   justify-content: center;
   align-items: center;
   height: 100%;
-  background-image: url("../assets/images/login-background.jpg");
+  background-image: url('../assets/images/login-background.jpg');
   background-size: cover;
 }
 
@@ -261,7 +294,7 @@ onMounted(() => {
   width: 100%;
   text-align: center;
   color: #fff;
-  font-family: Arial;
+  font-family: Arial, serif;
   font-size: 12px;
   letter-spacing: 1px;
 }
