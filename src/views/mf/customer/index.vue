@@ -18,7 +18,7 @@
         />
       </el-form-item>
       <el-form-item label="客户性别" prop="gender">
-        <el-select v-model="queryParams.gender" placeholder="请选择客户性别" clearable>
+        <el-select v-model="queryParams.gender" placeholder="请选择客户性别" clearable style="width: 240px">
           <el-option
             v-for="dict in sys_user_gender"
             :key="dict.value"

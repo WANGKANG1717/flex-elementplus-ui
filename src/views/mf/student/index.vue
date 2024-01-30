@@ -10,7 +10,7 @@
         />
       </el-form-item>
       <el-form-item label="状态" prop="studentStatus">
-        <el-select v-model="queryParams.studentStatus" placeholder="请选择状态" clearable>
+        <el-select v-model="queryParams.studentStatus" placeholder="请选择状态" clearable style="width: 240px">
           <el-option
             v-for="dict in sys_student_status"
             :key="dict.value"

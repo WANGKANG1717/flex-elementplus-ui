@@ -43,7 +43,7 @@
     "@zeronejs/utils": "^1.4.0",
     "axios": "^1.6.2",
     "echarts": "5.4.0",
-    "element-plus": "2.2.27",
+    "element-plus": "2.5.3",
     "file-saver": "2.0.5",
     "fuse.js": "6.6.2",
     "jsencrypt": "3.3.1",
@@ -78,7 +78,7 @@
     "typescript": "^4.9.5",
     "unplugin-auto-import": "^0.16.7",
     "unplugin-vue-components": "^0.25.2",
-    "vite": "^5.0.11",
+    "vite": "5.0.12",
     "vite-plugin-compression": "^0.5.1",
     "vite-plugin-svg-icons": "^2.0.1",
     "vite-plugin-vue-setup-extend": "^0.4.0"
