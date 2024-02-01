@@ -72,7 +72,7 @@
         </el-table-column>
         <el-table-column width="150" label="操作" align="center" fixed="right" class-name="small-padding fixed-width">
           <template #default="scope">
-            <el-tooltip content="修改" placement="top">
+            <el-tooltip v-if="scope.row.tenantId != 0" content="修改" placement="top">
               <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)"
                          v-hasPermi="['system:tenant:edit']"></el-button>
             </el-tooltip>
@@ -254,7 +254,7 @@ async function handleStatusChange(row){
       await getList();
     } else {
       proxy?.$modal.msgSuccess(text + '失败');
-    } 
+    }
   } catch {
     row.status = row.status === "0" ? "1" : "0";
   }
