@@ -144,8 +144,7 @@
             ></el-button>
           </el-tooltip>
           <el-tooltip content="分配用户" placement="top">
-            <el-button
-              v-if="scope.row.roleId !== 1"
+            <el-button              
               type="success"
               icon="User"
               @click="handleAuthUser(scope.row)"
