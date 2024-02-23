@@ -5,7 +5,7 @@
         <p align="center">
           <img alt="logo" src="@/assets/images/ruoyi-flex-logo.png">
         </p>
-        <h1 align="center">Ruoyi-Flex V5.0.0</h1>
+        <h1 align="center">Ruoyi-Flex V5.2.0-SNAPSHOT</h1>
         <h2 align="center">Ruoyi-Flex是基于JDK21、Spring Boot V3.2.X+平台 前后端分离的Java快速开发框架</h2>
       </el-col>
     </el-row>
@@ -110,6 +110,27 @@
             </div>
           </template>
           <el-collapse accordion>
+            <el-collapse-item title="V5.1.0 -- 2024-02-08">
+              <ol>
+                <li>完善API加解密</li>
+                <li>个人中心修改密码使用密文传输</li>
+                <li>更新ico文件</li>
+                <li>更新logo文件</li>
+                <li>增加“i18n”功能</li>
+                <li>websocket消息接收</li>
+                <li>用户模块，选择包含超级管理员，禁用修改、删除按钮</li>
+                <li>updateConfigByKey支持乐观锁</li>
+                <li>租户管理支持乐观锁</li>
+                <li>代码生成支持乐观锁、多UI前端</li>
+                <li>修正无法下载的错误</li>
+                <li>修正powerjob打包地址错误</li>
+                <li>集成JustAuth第三方登录组件</li>
+                <li>升级element-plus依赖到V2.5.3</li>
+                <li>修正无法修改租户的问题、禁止修改默认超级租户</li>
+                <li>更换默认头像</li>
+                <li>禁止修改、删除默认租户</li>
+              </ol>
+            </el-collapse-item>
             <el-collapse-item title="V5.0.0 -- 2024-01-10">
               <ol>
                 <li>增加“租户套餐管理”、“租户管理”模块</li>
@@ -287,7 +308,7 @@
 
 <script setup>
 import { initWebSocket } from '@/utils/websocket';
-const version = ref('5.0.0')
+const version = ref('5.2.0-SNAPSHOT')
 
 onMounted(() => {
   let protocol = window.location.protocol === 'https:' ? 'wss://' : 'ws://'
