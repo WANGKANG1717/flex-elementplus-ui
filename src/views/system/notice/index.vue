@@ -11,7 +11,7 @@
       </el-form-item>
 
       <el-form-item label="类型" prop="noticeType">
-        <el-select v-model="queryParams.noticeType" placeholder="公告类型" clearable>
+        <el-select v-model="queryParams.noticeType" placeholder="公告类型" clearable style="width: 10rem">
           <el-option
             v-for="dict in sys_notice_type"
             :key="dict.value"

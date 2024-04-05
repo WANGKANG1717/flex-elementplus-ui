@@ -202,6 +202,8 @@ async function initTenantList() {
   if (tenantList.value != null && tenantList.value.length !== 0) {
     loginForm.value.tenantId = tenantList.value[0].tenantId;
   }
+  tenantList.value.push({tenantId: 1, companyName: '请选择/输入公司名称'});
+
 }
 
 //检测租户选择框的变化
