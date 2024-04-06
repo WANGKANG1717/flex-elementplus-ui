@@ -1,4 +1,4 @@
-FROM nginx
+FROM registry-vpc.cn-qingdao.aliyuncs.com/yuzl1/nginx:latest
 
 MAINTAINER onesummer
 
