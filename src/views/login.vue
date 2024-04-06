@@ -181,8 +181,10 @@ function handleLogin() {
       }
       // 调用action的登录方法
       userStore.login(loginForm.value).then(() => {
+
         router.push({path: redirect.value || "/"});
-      }).catch(() => {
+      }).catch((e) => {
+        console.log(e)
         loading.value = false;
         // 重新获取验证码
         if (captchaEnabled.value) {

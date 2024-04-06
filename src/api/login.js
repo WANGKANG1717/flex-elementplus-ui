@@ -1,10 +1,11 @@
 import request from '@/utils/request'
-
+import {genKeyPair} from '@/api/genKeyPair'
 // pc端固定客户端授权id
 const clientId = import.meta.env.VITE_APP_CLIENT_ID;
+const encryptHeader = import.meta.env.VITE_APP_ENCRYPT_HEADER;
 
 // 登录方法
-export function login(tenantId,username, password, code, uuid) {
+export function login(tenantId, username, password, code, uuid) {
   const params = {
     tenantId,
     username,
@@ -14,16 +15,26 @@ export function login(tenantId,username, password, code, uuid) {
     clientId: clientId,
     grantType: 'password'
   }
-  return request({
-    url: '/auth/login',
-    headers: {
-      isToken: false,
-      isEncrypt: true,
-      repeatSubmit: false
-    },
-    method: 'post',
-    data: params
-  })
+  return new Promise((resolve, reject) => {
+    genKeyPair((uuid, public_key) => {
+      request({
+        url: '/auth/login',
+        headers: {
+          isToken: false,
+          isEncrypt: true,
+          [encryptHeader]: uuid,
+          publicKey: public_key,
+          repeatSubmit: false
+        },
+        method: 'post',
+        data: params
+      }).then(res => {
+        resolve(res)
+      }).catch(error => {
+        reject(error)
+      })
+    })
+  });
 }
 
 // 注册方法
@@ -33,15 +44,27 @@ export function register(data) {
     clientId: clientId,
     grantType: 'password'
   };
-  return request({
-    url: '/auth/register',
-    headers: {
-      isToken: false,
-      isEncrypt: true
-    },
-    method: 'post',
-    data: params
+  return
+  new Promise((resolve, reject) => {
+    genKeyPair((uuid, public_key) => {
+      request({
+        url: '/auth/register',
+        headers: {
+          isToken: false,
+          isEncrypt: true,
+          [encryptHeader]: uuid,
+          publicKey: public_key
+        },
+        method: 'post',
+        data: params
+      }).then(res => {
+        resolve(res)
+      }).catch(error => {
+        reject(error)
+      })
+    })
   })
+
 }
 
 // 获取用户详细信息
