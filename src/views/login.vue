@@ -181,8 +181,10 @@ function handleLogin() {
       }
       // 调用action的登录方法
       userStore.login(loginForm.value).then(() => {
+
         router.push({path: redirect.value || "/"});
-      }).catch(() => {
+      }).catch((e) => {
+        console.log(e)
         loading.value = false;
         // 重新获取验证码
         if (captchaEnabled.value) {
@@ -199,9 +201,10 @@ function handleLogin() {
 async function initTenantList() {
   const {data} = await getTenantList();
   tenantList.value = data.voList;
-  if (tenantList.value != null && tenantList.value.length !== 0) {
-    loginForm.value.tenantId = tenantList.value[0].tenantId;
-  }
+  // if (tenantList.value != null && tenantList.value.length !== 0) {
+  //   loginForm.value.tenantId = tenantList.value[0].tenantId;
+  // }
+
 }
 
 //检测租户选择框的变化

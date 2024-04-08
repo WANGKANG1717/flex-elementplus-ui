@@ -1,6 +1,7 @@
 import request from '@/utils/request'
 import { parseStrEmpty } from "@/utils/ruoyi";
-
+import {genKeyPair} from "@/api/genKeyPair";
+const encryptHeader = import.meta.env.VITE_APP_ENCRYPT_HEADER;
 // 查询用户列表
 export function listUser(query) {
   return request({
@@ -51,13 +52,23 @@ export function resetUserPwd(userId, version, password) {
     version,
     password
   }
-  return request({
-    url: '/system/user/resetPwd',
-    method: 'put',
-    headers: {
-      isEncrypt: true
-    },
-    data: data
+  return new Promise((resolve, reject) => {
+    genKeyPair((uuid,public_key)=>{
+      request({
+        url: '/system/user/resetPwd',
+        method: 'put',
+        headers: {
+          isEncrypt: true,
+          [encryptHeader]: uuid,
+          publicKey: public_key,
+        },
+        data: data
+      }).then(res => {
+        resolve(res)
+      }).catch(error => {
+        reject(error)
+      })
+    })
   })
 }
 
@@ -98,14 +109,24 @@ export function updateUserPwd(oldPassword, newPassword) {
     oldPassword,
     newPassword
   }
-  return request({
-    url: '/system/user/profile/updatePwd',
-    method: 'put',
-    headers: {
-      isEncrypt: true
-    },
-    data: data
-  })
+  return new Promise((resolve, reject) => {
+    genKeyPair((uuid,public_key)=>{
+      request({
+        url: '/system/user/profile/updatePwd',
+        method: 'put',
+        headers: {
+          isEncrypt: true,
+          [encryptHeader]: uuid,
+          publicKey: public_key,
+        },
+        data: data
+      }).then(res => {
+        resolve(res)
+      }).catch(error => {
+        reject(error)
+      })
+    })
+  });
 }
 
 // 用户头像上传

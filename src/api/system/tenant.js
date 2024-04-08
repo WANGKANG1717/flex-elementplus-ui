@@ -1,4 +1,7 @@
 import request from '@/utils/request';
+import {genKeyPair} from "@/api/genKeyPair";
+
+const encryptHeader = import.meta.env.VITE_APP_ENCRYPT_HEADER;
 
 // 查询租户列表
 export function listTenant(query) {
@@ -10,7 +13,7 @@ export function listTenant(query) {
 }
 
 // 查询租户详细
-export function getTenant(tenantId){
+export function getTenant(tenantId) {
   return request({
     url: '/system/tenant/' + tenantId,
     method: 'get'
@@ -19,13 +22,23 @@ export function getTenant(tenantId){
 
 // 新增租户
 export function addTenant(data) {
-  return request({
-    url: '/system/tenant',
-    method: 'post',
-    headers: {
-      isEncrypt: true
-    },
-    data: data
+  return new Promise((resolve, reject) => {
+    genKeyPair((uuid,public_key)=>{
+      request({
+        url: '/system/tenant',
+        method: 'post',
+        headers: {
+          isEncrypt: true,
+          [encryptHeader]: uuid,
+          publicKey: public_key,
+        },
+        data: data
+      }).then(res => {
+        resolve(res)
+      }).catch(error => {
+        reject(error)
+      })
+    })
   });
 }
 
@@ -42,7 +55,7 @@ export function updateTenant(data) {
 export function changeTenantStatus(tenantId, version, status) {
   const data = {
     tenantId,
-	  version,
+    version,
     status
   };
   return request({

@@ -74,10 +74,11 @@ service.interceptors.request.use(config => {
   }
   // 当开启参数加密
   if (isEncrypt && (config.method === 'post' || config.method === 'put')) {
-    // 生成一个 AES 密钥
-    const aesKey = generateAesKey();
-    config.headers[encryptHeader] = encrypt(encryptBase64(aesKey));
-    config.data = typeof config.data === 'object' ? encryptWithAes(JSON.stringify(config.data), aesKey) : encryptWithAes(config.data, aesKey);
+    // 根据 AES 密钥进行加密
+    const publicKey = (config.headers || {}).publicKey
+    console.log('publicKey', publicKey)
+    config.data = typeof config.data === 'object' ? encrypt(encodeURIComponent(JSON.stringify(config.data)), publicKey) : encrypt(encodeURIComponent(config.data), publicKey);
+    delete config.headers['publicKey'];
   }
   // FormData数据去请求头Content-Type
   if (config.data instanceof FormData) {
