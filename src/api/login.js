@@ -21,7 +21,7 @@ export function login(tenantId, username, password, code, uuid) {
         url: '/auth/login',
         headers: {
           isToken: false,
-          isEncrypt: true,
+          isEncrypt: false,
           [encryptHeader]: uuid,
           publicKey: public_key,
           repeatSubmit: false
